@@ -1,19 +1,31 @@
 # Tom's Film Lab — リリース / Releases
 
-**Tom's Film Lab** は、スキャンしたフィルムネガを反転・編集するためのアプリです（**macOS / Windows**）。
+**Tom's Film Lab** は、カメラで複写（スキャン）したフィルムネガを、反転・調整・書き出しまで仕上げるアプリです（**Mac / Windows**）。
+撮影フォルダを監視して撮ったコマをすぐ開き、フィルム 1 本をロールとしてカタログにまとめられます。Mac と Windows で同じ色に仕上がります。
+1.0 まではベータ版として無料で配布しています。大切な写真は念のためバックアップを取ってからお使いください。
 このリポジトリは配布用のビルド（バイナリ）を置く場所で、ソースコードは非公開で管理しています。
 
 ➡️ **[最新版をダウンロード（Download latest）](../../releases/latest)**
 — 各リリースに Mac 版（`…-mac.zip`）と Windows 版（`…-windows.zip`）があります。
 
 📖 **操作マニュアル** — [PDF 版](docs/TomsFilmLab-Manual-JA.pdf) / [ブラウザで読む](docs/MANUAL.md)
-読み込みからネガ反転・調整・書き出しまで、画面の順に沿って解説しています（v0.2.7.1 時点、Mac 版の画面）。
+読み込みからネガ反転・調整・書き出しまで、画面の順に沿って解説しています。画面と操作は Mac 版で説明しているので、Windows では `⌘` を `Ctrl`、`⌥` を `Alt` に読み替えてください（PDF 版は v0.2.7.1 時点の内容です）。
 
 ## 更新履歴 (Changelog)
 
 各バージョンの変更点です。過去の全リリースは [Releases](../../releases) を参照してください。
 
 <!-- CHANGELOG:START -->
+### 0.3.3
+
+プリセット保存と「編集設定をコピー」で選ぶ項目を、編集パネルのセクションと同じ名前・同じ並びにしました。フィルムラボを単独で選べるようになり、書き出し EXIF もプリセットに入れられるようになりました。
+
+- 変更：**プリセット保存と「編集設定をコピー」の項目を、編集パネルのセクションと 1 対 1 にしました。**並び順は、パネルを並べ替えていればその順になります。ホワイトバランスとカラーバランスは「カラーバランス」に、回転・反転とトリミングは「ジオメトリ」にまとめました。「露出 / トーン」は「露出」、「HSL」は「HSL / カラーミキサー」、「ゾーン RGB」は「RGB チャンネル」になりました
+- 追加：**フィルムラボ（ラボ グロー、ラボ フェード、黒クリップ、白クリップ、ソフトロー、ソフトハイ）を単独で選べるようになりました。**これまでは「ディテール / フィルムラボ」として、ディテールとまとめてしか選べませんでした
+- 追加：**書き出し EXIF をプリセットとコピーに入れられるようになりました。**初期状態はオフです
+- 変更：この版のアプリにはダスト除去がないため、「ダスト除去」を項目から外しました
+- 保存済みのプリセットは、当てたときの動きが前と変わりません。以前の「ディテール / フィルムラボ」でディテールを選んでいたプリセットは、フィルムラボも当たります
+
 ### 0.3.2
 
 Mac 版も Windows 版と同じ中身（Rust）の新しいアプリになり、アプリの中で更新できるようになりました。RAW の白飛びがピンクになる不具合を直し、新しく開く写真のディテールの初期値を変えました。
@@ -444,14 +456,13 @@ xattr -dr com.apple.quarantine /Applications/TomsFilmLab.app
 これまでの Mac 版（Swift 版）は、新しい版があると通知してダウンロードページを開くだけです。上の「切り替え」の手順で
 新しいアプリに置き換えてください。
 
-## Windows 版（ベータ）
+## Windows 版
 
-Mac 版の移植版です。まだ一部の機能が未実装です（テザー撮影など）。
-大切な写真は念のためバックアップを取ってからお使いください。
+Mac 版と同じアプリです（中身は同じで、同じ写真・同じ編集なら同じ色になります）。
 
 ### 動作環境
 
-- Windows 10 / 11（64bit）
+- Windows 11（64bit）。Windows 10 では動作を確認していません
 - 対応形式：JPEG / PNG / TIFF（8・16bit）/ RAW
 
 ### インストール
@@ -492,7 +503,7 @@ Mac 版の移植版です。まだ一部の機能が未実装です（テザー�
 
 ## English (summary)
 
-**Tom's Film Lab** is an app for inverting and editing scanned film negatives, for **macOS and Windows**.
+**Tom's Film Lab** turns camera-scanned film negatives into finished photos — invert, grade, export — on **Mac and Windows**, with the same colours on both. It is free while in beta (until 1.0).
 This repo hosts release binaries only; the source is kept private.
 Each [release](../../releases/latest) has a Mac build (`…-mac.zip`) and a Windows build (`…-windows.zip`).
 
@@ -508,7 +519,7 @@ settings do not). The builds are ad-hoc signed but **not notarized**, so first l
 The Mac app checks this repo for updates and can replace itself and restart (Help → Check for Updates…; keep it in
 `Applications`). The old Swift app only opens this page.
 
-**Windows (beta):** unzip anywhere and run `tfl-app.exe` (no installer; delete the folder to uninstall).
+**Windows (Windows 11):** unzip anywhere and run `tfl-app.exe` (no installer; delete the folder to uninstall).
 The build is not code-signed, so SmartScreen shows "Windows protected your PC": click **More info → Run anyway** (once).
 From 0.3.0 the Windows app checks this repo for updates (Help → Check for Updates…) and can replace itself and restart ("Update now"). 0.0.1-beta has no updater: replace it by hand once.
 
