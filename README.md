@@ -550,9 +550,7 @@ Mac 版と同じアプリです（中身は同じで、同じ写真・同じ編�
 編集内容は写真の横のサイドカー（`*.tfl.json`）に同じ形式で保存されるので、
 同じ写真を Mac 版と Windows 版の両方で開いて編集を続けられます。
 
-> 以前の Windows 版の配布場所
-> [toms-film-lab-windows-releases](https://github.com/phototomoro-stack/toms-film-lab-windows-releases)
-> は、このリポジトリに統合しました。
+> 以前の Windows 版（0.0.1-beta）の配布場所は、このリポジトリに統合しました。
 
 ---
 
